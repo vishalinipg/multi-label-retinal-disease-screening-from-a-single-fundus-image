@@ -195,7 +195,7 @@ Metrics below are recorded from the executed [`notebook.ipynb`](notebook.ipynb) 
 
 ## Calibration & Ablation Study
 
-Follow-up experiments are stored in [`results/ablation_and_calibration.json`](results/ablation_and_calibration.json) with plots under `results/figures/calibration/` and `results/figures/ablation/`. These were executed via a standalone script using the same official splits, seed (`42`), loss, optimizer, cosine schedule, and `fp32` evaluation protocol as [`notebook.ipynb`](notebook.ipynb).
+Follow-up experiments are reproducible via [`scripts/run_ablation_and_calibration.py`](scripts/run_ablation_and_calibration.py) and [`scripts/compute_cis_and_matrix.py`](scripts/compute_cis_and_matrix.py), with outputs stored in [`results/ablation_and_calibration.json`](results/ablation_and_calibration.json) and [`results/bootstrap_cis_and_matrix.json`](results/bootstrap_cis_and_matrix.json) (plots under `results/figures/calibration/` and `results/figures/ablation/`). They use the same official splits, seed (`42`), loss, optimizer, cosine schedule, and `fp32` evaluation protocol as [`notebook.ipynb`](notebook.ipynb).
 
 ### Probability Calibration (`15` Equal-Width Bins, `224 × 224` Checkpoints)
 
@@ -231,6 +231,21 @@ Follow-up experiments are stored in [`results/ablation_and_calibration.json`](re
 
 ![EfficientNet-B4 Ablation and 380x380](results/figures/ablation/efficientnet_b4_ablation.png)
 
+### Bootstrap 95% Confidence Intervals & Learned Matrix Inspection (`224 × 224` Checkpoints)
+
+| Model | RFMiD Mean AUC (95% Bootstrap CI) | ODIR-5K Mean AUC (95% Patient-Clustered CI) |
+| :--- | :---: | :---: |
+| **ResNet-50** | `0.9351 [0.9204, 0.9496]` | `0.7556 [0.7435, 0.7670]` |
+| **DenseNet-121** | `0.9480 [0.9366, 0.9593]` | `0.7542 [0.7421, 0.7654]` |
+| **Swin Transformer** | `0.9403 [0.9262, 0.9529]` | **`0.7743 [0.7629, 0.7855]`** |
+| **EfficientNet-B4 + CBAM + LCH** | `0.9070 [0.8908, 0.9214]` | `0.7029 [0.6893, 0.7160]` |
+
+*Key findings (`1,000` bootstrap resamples; ODIR resamples the `3,358` unique patient IDs):*
+- On **RFMiD test**, the 95% CIs of `DenseNet-121`, `Swin Transformer`, and `ResNet-50` overlap substantially, reinforcing that small single-seed gaps should not be over-interpreted.
+- **Learned matrix inspection (`A = σ(M)`):** In the trained `224 × 224` `EfficientNet-B4 + CBAM + LCH` checkpoint, $A = \sigma(M)$ barely moved from initialization (`diag mean = 0.6230` vs. `0.6225` init; `off-diag mean = 0.4999` vs. `0.5000` init; range `[0.4972, 0.6241]`; $\alpha = 0.2082$ vs. `0.2000` init). This empirically confirms it acts as a nearly static positive-weighted label-context mixing layer rather than learning strong clinical co-occurrence weights.
+
+![Learned Label-Context Matrix](results/figures/ablation/learned_label_context_matrix.png)
+
 ---
 
 ## Figures Gallery
@@ -262,6 +277,9 @@ Follow-up experiments are stored in [`results/ablation_and_calibration.json`](re
 ```text
 .
 ├── notebook.ipynb                         # Standalone notebook (code, outputs, 28 inline plots, inference demo)
+├── scripts/
+│   ├── run_ablation_and_calibration.py    # Reproduces calibration (ECE/Brier), ablation & 380×380 follow-up
+│   └── compute_cis_and_matrix.py          # Computes bootstrap 95% CIs & extracts learned matrix A = σ(M)
 ├── requirements.txt                       # Pinned package versions from the tested Python 3.11.0 environment
 ├── models/                                # Saved .pt checkpoints (excluded from Git via .gitignore)
 ├── results/
