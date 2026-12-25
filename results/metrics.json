@@ -1,0 +1,1067 @@
+{
+  "disease_cols": [
+    "DR",
+    "ARMD",
+    "MH",
+    "DN",
+    "MYA",
+    "ODC"
+  ],
+  "disease_names": [
+    "Diabetic Retinopathy",
+    "Age-Related Macular Degeneration",
+    "Macular Hole / Media Haze",
+    "Drusen",
+    "Myopia",
+    "Optic Disc Changes"
+  ],
+  "odir_direct_map": {
+    "DR": "D",
+    "ARMD": "A",
+    "MYA": "M",
+    "ODC": "G"
+  },
+  "rfmid_splits": {
+    "train": 1920,
+    "val": 640,
+    "test": 640
+  },
+  "odir_count": 6392,
+  "epochs": 12,
+  "batch_size": 16,
+  "device": "cuda",
+  "models": {
+    "ResNet-50": {
+      "model_name": "ResNet-50",
+      "slug": "resnet50",
+      "params_millions": 24.03,
+      "best_epoch": 12,
+      "best_val_auc": 0.9265,
+      "best_threshold": 0.7,
+      "mc_dropout_passes": 20,
+      "rfmid_test_mc_mean_std": 0.0264,
+      "history": {
+        "train_loss": [
+          0.9413,
+          0.6877,
+          0.5889,
+          0.5271,
+          0.4763,
+          0.4276,
+          0.3823,
+          0.3417,
+          0.3469,
+          0.299,
+          0.2805,
+          0.2679
+        ],
+        "val_loss": [
+          0.733,
+          0.6276,
+          0.5701,
+          0.5864,
+          0.6425,
+          0.5532,
+          0.5788,
+          0.6379,
+          0.6552,
+          0.6253,
+          0.6661,
+          0.6496
+        ],
+        "val_auc": [
+          0.839,
+          0.8869,
+          0.9044,
+          0.9031,
+          0.9033,
+          0.9233,
+          0.9237,
+          0.9264,
+          0.9212,
+          0.9246,
+          0.9263,
+          0.9265
+        ],
+        "val_f1": [
+          0.5099,
+          0.5423,
+          0.5547,
+          0.5701,
+          0.5926,
+          0.6045,
+          0.6005,
+          0.6439,
+          0.64,
+          0.6309,
+          0.6434,
+          0.6405
+        ]
+      },
+      "rfmid_test_at_05": {
+        "mean_auc": 0.9348,
+        "mean_ap": 0.7328,
+        "macro_f1": 0.6578,
+        "micro_f1": 0.692,
+        "macro_precision": 0.6034,
+        "macro_recall": 0.7371,
+        "mean_label_accuracy": 0.924,
+        "exact_match_accuracy": 0.6656,
+        "auc_per_class": {
+          "DR": 0.976,
+          "ARMD": 0.9412,
+          "MH": 0.967,
+          "DN": 0.8386,
+          "MYA": 0.9913,
+          "ODC": 0.895
+        },
+        "ap_per_class": {
+          "DR": 0.8987,
+          "ARMD": 0.6796,
+          "MH": 0.869,
+          "DN": 0.3322,
+          "MYA": 0.9164,
+          "ODC": 0.7009
+        },
+        "f1_per_class": {
+          "DR": 0.8321,
+          "ARMD": 0.6216,
+          "MH": 0.7293,
+          "DN": 0.3429,
+          "MYA": 0.8056,
+          "ODC": 0.6154
+        },
+        "precision_per_class": {
+          "DR": 0.7899,
+          "ARMD": 0.5349,
+          "MH": 0.5988,
+          "DN": 0.3051,
+          "MYA": 0.725,
+          "ODC": 0.6667
+        },
+        "recall_per_class": {
+          "DR": 0.879,
+          "ARMD": 0.7419,
+          "MH": 0.9327,
+          "DN": 0.3913,
+          "MYA": 0.9062,
+          "ODC": 0.5714
+        },
+        "threshold": 0.5
+      },
+      "rfmid_test_at_opt": {
+        "mean_auc": 0.9348,
+        "mean_ap": 0.7328,
+        "macro_f1": 0.6573,
+        "micro_f1": 0.703,
+        "macro_precision": 0.6709,
+        "macro_recall": 0.6677,
+        "mean_label_accuracy": 0.9346,
+        "exact_match_accuracy": 0.6906,
+        "auc_per_class": {
+          "DR": 0.976,
+          "ARMD": 0.9412,
+          "MH": 0.967,
+          "DN": 0.8386,
+          "MYA": 0.9913,
+          "ODC": 0.895
+        },
+        "ap_per_class": {
+          "DR": 0.8987,
+          "ARMD": 0.6796,
+          "MH": 0.869,
+          "DN": 0.3322,
+          "MYA": 0.9164,
+          "ODC": 0.7009
+        },
+        "f1_per_class": {
+          "DR": 0.8361,
+          "ARMD": 0.6377,
+          "MH": 0.75,
+          "DN": 0.3077,
+          "MYA": 0.8235,
+          "ODC": 0.589
+        },
+        "precision_per_class": {
+          "DR": 0.85,
+          "ARMD": 0.5789,
+          "MH": 0.6618,
+          "DN": 0.375,
+          "MYA": 0.7778,
+          "ODC": 0.7818
+        },
+        "recall_per_class": {
+          "DR": 0.8226,
+          "ARMD": 0.7097,
+          "MH": 0.8654,
+          "DN": 0.2609,
+          "MYA": 0.875,
+          "ODC": 0.4725
+        },
+        "threshold": 0.7
+      },
+      "odir_external_cols": [
+        "DR",
+        "ARMD",
+        "MYA",
+        "ODC"
+      ],
+      "odir_external_at_05": {
+        "mean_auc": 0.7556,
+        "mean_ap": 0.3876,
+        "macro_f1": 0.3094,
+        "micro_f1": 0.2787,
+        "macro_precision": 0.3921,
+        "macro_recall": 0.4462,
+        "mean_label_accuracy": 0.8352,
+        "exact_match_accuracy": 0.4732,
+        "auc_per_class": {
+          "DR": 0.5614,
+          "ARMD": 0.7439,
+          "MYA": 0.9399,
+          "ODC": 0.777
+        },
+        "ap_per_class": {
+          "DR": 0.4652,
+          "ARMD": 0.2045,
+          "MYA": 0.6873,
+          "ODC": 0.1935
+        },
+        "f1_per_class": {
+          "DR": 0.2048,
+          "ARMD": 0.2327,
+          "MYA": 0.5318,
+          "ODC": 0.2683
+        },
+        "precision_per_class": {
+          "DR": 0.8058,
+          "ARMD": 0.1897,
+          "MYA": 0.3965,
+          "ODC": 0.1765
+        },
+        "recall_per_class": {
+          "DR": 0.1173,
+          "ARMD": 0.3009,
+          "MYA": 0.8072,
+          "ODC": 0.5592
+        },
+        "threshold": 0.5
+      },
+      "odir_external_at_opt": {
+        "mean_auc": 0.7556,
+        "mean_ap": 0.3876,
+        "macro_f1": 0.3075,
+        "micro_f1": 0.2662,
+        "macro_precision": 0.4299,
+        "macro_recall": 0.3905,
+        "mean_label_accuracy": 0.8519,
+        "exact_match_accuracy": 0.4992,
+        "auc_per_class": {
+          "DR": 0.5614,
+          "ARMD": 0.7439,
+          "MYA": 0.9399,
+          "ODC": 0.777
+        },
+        "ap_per_class": {
+          "DR": 0.4652,
+          "ARMD": 0.2045,
+          "MYA": 0.6873,
+          "ODC": 0.1935
+        },
+        "f1_per_class": {
+          "DR": 0.1636,
+          "ARMD": 0.2246,
+          "MYA": 0.5664,
+          "ODC": 0.2753
+        },
+        "precision_per_class": {
+          "DR": 0.8571,
+          "ARMD": 0.2236,
+          "MYA": 0.4422,
+          "ODC": 0.1968
+        },
+        "recall_per_class": {
+          "DR": 0.0904,
+          "ARMD": 0.2257,
+          "MYA": 0.7876,
+          "ODC": 0.4584
+        },
+        "threshold": 0.7
+      }
+    },
+    "DenseNet-121": {
+      "model_name": "DenseNet-121",
+      "slug": "densenet121",
+      "params_millions": 7.22,
+      "best_epoch": 11,
+      "best_val_auc": 0.9419,
+      "best_threshold": 0.575,
+      "mc_dropout_passes": 20,
+      "rfmid_test_mc_mean_std": 0.0347,
+      "history": {
+        "train_loss": [
+          0.9087,
+          0.6805,
+          0.5946,
+          0.5464,
+          0.4933,
+          0.4516,
+          0.3963,
+          0.3693,
+          0.3489,
+          0.3438,
+          0.3175,
+          0.3089
+        ],
+        "val_loss": [
+          0.6979,
+          0.64,
+          0.5721,
+          0.5394,
+          0.5109,
+          0.4793,
+          0.4991,
+          0.5094,
+          0.5252,
+          0.518,
+          0.5057,
+          0.5129
+        ],
+        "val_auc": [
+          0.8615,
+          0.8873,
+          0.9076,
+          0.9186,
+          0.9314,
+          0.9372,
+          0.9365,
+          0.936,
+          0.9371,
+          0.9409,
+          0.9419,
+          0.9413
+        ],
+        "val_f1": [
+          0.4931,
+          0.5246,
+          0.5624,
+          0.5521,
+          0.5946,
+          0.627,
+          0.623,
+          0.6424,
+          0.655,
+          0.6488,
+          0.6542,
+          0.6498
+        ]
+      },
+      "rfmid_test_at_05": {
+        "mean_auc": 0.9476,
+        "mean_ap": 0.7701,
+        "macro_f1": 0.6805,
+        "micro_f1": 0.7021,
+        "macro_precision": 0.6135,
+        "macro_recall": 0.7718,
+        "mean_label_accuracy": 0.9255,
+        "exact_match_accuracy": 0.6438,
+        "auc_per_class": {
+          "DR": 0.9721,
+          "ARMD": 0.9577,
+          "MH": 0.9649,
+          "DN": 0.871,
+          "MYA": 0.9887,
+          "ODC": 0.9309
+        },
+        "ap_per_class": {
+          "DR": 0.912,
+          "ARMD": 0.6975,
+          "MH": 0.8649,
+          "DN": 0.5018,
+          "MYA": 0.9004,
+          "ODC": 0.7438
+        },
+        "f1_per_class": {
+          "DR": 0.8273,
+          "ARMD": 0.6389,
+          "MH": 0.7381,
+          "DN": 0.4444,
+          "MYA": 0.7945,
+          "ODC": 0.6396
+        },
+        "precision_per_class": {
+          "DR": 0.824,
+          "ARMD": 0.561,
+          "MH": 0.6284,
+          "DN": 0.3662,
+          "MYA": 0.7073,
+          "ODC": 0.5943
+        },
+        "recall_per_class": {
+          "DR": 0.8306,
+          "ARMD": 0.7419,
+          "MH": 0.8942,
+          "DN": 0.5652,
+          "MYA": 0.9062,
+          "ODC": 0.6923
+        },
+        "threshold": 0.5
+      },
+      "rfmid_test_at_opt": {
+        "mean_auc": 0.9476,
+        "mean_ap": 0.7701,
+        "macro_f1": 0.6976,
+        "micro_f1": 0.722,
+        "macro_precision": 0.6576,
+        "macro_recall": 0.7474,
+        "mean_label_accuracy": 0.9346,
+        "exact_match_accuracy": 0.6891,
+        "auc_per_class": {
+          "DR": 0.9721,
+          "ARMD": 0.9577,
+          "MH": 0.9649,
+          "DN": 0.871,
+          "MYA": 0.9887,
+          "ODC": 0.9309
+        },
+        "ap_per_class": {
+          "DR": 0.912,
+          "ARMD": 0.6975,
+          "MH": 0.8649,
+          "DN": 0.5018,
+          "MYA": 0.9004,
+          "ODC": 0.7438
+        },
+        "f1_per_class": {
+          "DR": 0.8293,
+          "ARMD": 0.6571,
+          "MH": 0.7595,
+          "DN": 0.4742,
+          "MYA": 0.8169,
+          "ODC": 0.6484
+        },
+        "precision_per_class": {
+          "DR": 0.8361,
+          "ARMD": 0.5897,
+          "MH": 0.6767,
+          "DN": 0.451,
+          "MYA": 0.7436,
+          "ODC": 0.6484
+        },
+        "recall_per_class": {
+          "DR": 0.8226,
+          "ARMD": 0.7419,
+          "MH": 0.8654,
+          "DN": 0.5,
+          "MYA": 0.9062,
+          "ODC": 0.6484
+        },
+        "threshold": 0.575
+      },
+      "odir_external_cols": [
+        "DR",
+        "ARMD",
+        "MYA",
+        "ODC"
+      ],
+      "odir_external_at_05": {
+        "mean_auc": 0.7542,
+        "mean_ap": 0.3699,
+        "macro_f1": 0.2941,
+        "micro_f1": 0.2689,
+        "macro_precision": 0.3716,
+        "macro_recall": 0.5018,
+        "mean_label_accuracy": 0.8156,
+        "exact_match_accuracy": 0.4387,
+        "auc_per_class": {
+          "DR": 0.5504,
+          "ARMD": 0.7484,
+          "MYA": 0.9324,
+          "ODC": 0.7856
+        },
+        "ap_per_class": {
+          "DR": 0.4591,
+          "ARMD": 0.2589,
+          "MYA": 0.5419,
+          "ODC": 0.2196
+        },
+        "f1_per_class": {
+          "DR": 0.1836,
+          "ARMD": 0.253,
+          "MYA": 0.4742,
+          "ODC": 0.2654
+        },
+        "precision_per_class": {
+          "DR": 0.8059,
+          "ARMD": 0.1861,
+          "MYA": 0.3279,
+          "ODC": 0.1666
+        },
+        "recall_per_class": {
+          "DR": 0.1036,
+          "ARMD": 0.395,
+          "MYA": 0.8562,
+          "ODC": 0.6524
+        },
+        "threshold": 0.5
+      },
+      "odir_external_at_opt": {
+        "mean_auc": 0.7542,
+        "mean_ap": 0.3699,
+        "macro_f1": 0.2954,
+        "micro_f1": 0.2659,
+        "macro_precision": 0.3861,
+        "macro_recall": 0.4732,
+        "mean_label_accuracy": 0.8253,
+        "exact_match_accuracy": 0.4562,
+        "auc_per_class": {
+          "DR": 0.5504,
+          "ARMD": 0.7484,
+          "MYA": 0.9324,
+          "ODC": 0.7856
+        },
+        "ap_per_class": {
+          "DR": 0.4591,
+          "ARMD": 0.2589,
+          "MYA": 0.5419,
+          "ODC": 0.2196
+        },
+        "f1_per_class": {
+          "DR": 0.1692,
+          "ARMD": 0.2569,
+          "MYA": 0.4881,
+          "ODC": 0.2675
+        },
+        "precision_per_class": {
+          "DR": 0.8299,
+          "ARMD": 0.1976,
+          "MYA": 0.344,
+          "ODC": 0.1728
+        },
+        "recall_per_class": {
+          "DR": 0.0942,
+          "ARMD": 0.3668,
+          "MYA": 0.8399,
+          "ODC": 0.5919
+        },
+        "threshold": 0.575
+      }
+    },
+    "Swin Transformer": {
+      "model_name": "Swin Transformer",
+      "slug": "swin_tiny",
+      "params_millions": 27.52,
+      "best_epoch": 11,
+      "best_val_auc": 0.941,
+      "best_threshold": 0.8,
+      "mc_dropout_passes": 20,
+      "rfmid_test_mc_mean_std": 0.0211,
+      "history": {
+        "train_loss": [
+          0.9038,
+          0.6751,
+          0.5935,
+          0.5122,
+          0.4544,
+          0.3991,
+          0.3452,
+          0.308,
+          0.2711,
+          0.2413,
+          0.2149,
+          0.2066
+        ],
+        "val_loss": [
+          0.9801,
+          0.7774,
+          0.5852,
+          0.5235,
+          0.5595,
+          0.5745,
+          0.6422,
+          0.5708,
+          0.6672,
+          0.7462,
+          0.6976,
+          0.7278
+        ],
+        "val_auc": [
+          0.8067,
+          0.8997,
+          0.9051,
+          0.9268,
+          0.9292,
+          0.935,
+          0.9314,
+          0.9398,
+          0.9402,
+          0.9371,
+          0.941,
+          0.9401
+        ],
+        "val_f1": [
+          0.3765,
+          0.5108,
+          0.5459,
+          0.5575,
+          0.624,
+          0.6457,
+          0.6266,
+          0.6412,
+          0.6438,
+          0.6498,
+          0.6543,
+          0.6526
+        ]
+      },
+      "rfmid_test_at_05": {
+        "mean_auc": 0.9402,
+        "mean_ap": 0.7267,
+        "macro_f1": 0.6748,
+        "micro_f1": 0.7084,
+        "macro_precision": 0.6371,
+        "macro_recall": 0.7258,
+        "mean_label_accuracy": 0.9297,
+        "exact_match_accuracy": 0.6656,
+        "auc_per_class": {
+          "DR": 0.9752,
+          "ARMD": 0.9506,
+          "MH": 0.9683,
+          "DN": 0.8764,
+          "MYA": 0.9802,
+          "ODC": 0.8904
+        },
+        "ap_per_class": {
+          "DR": 0.9189,
+          "ARMD": 0.6109,
+          "MH": 0.8756,
+          "DN": 0.3928,
+          "MYA": 0.8755,
+          "ODC": 0.6867
+        },
+        "f1_per_class": {
+          "DR": 0.8379,
+          "ARMD": 0.6,
+          "MH": 0.7692,
+          "DN": 0.4404,
+          "MYA": 0.7742,
+          "ODC": 0.627
+        },
+        "precision_per_class": {
+          "DR": 0.8217,
+          "ARMD": 0.5385,
+          "MH": 0.6643,
+          "DN": 0.381,
+          "MYA": 0.8,
+          "ODC": 0.617
+        },
+        "recall_per_class": {
+          "DR": 0.8548,
+          "ARMD": 0.6774,
+          "MH": 0.9135,
+          "DN": 0.5217,
+          "MYA": 0.75,
+          "ODC": 0.6374
+        },
+        "threshold": 0.5
+      },
+      "rfmid_test_at_opt": {
+        "mean_auc": 0.9402,
+        "mean_ap": 0.7267,
+        "macro_f1": 0.6582,
+        "micro_f1": 0.7094,
+        "macro_precision": 0.7036,
+        "macro_recall": 0.6239,
+        "mean_label_accuracy": 0.9385,
+        "exact_match_accuracy": 0.7047,
+        "auc_per_class": {
+          "DR": 0.9752,
+          "ARMD": 0.9506,
+          "MH": 0.9683,
+          "DN": 0.8764,
+          "MYA": 0.9802,
+          "ODC": 0.8904
+        },
+        "ap_per_class": {
+          "DR": 0.9189,
+          "ARMD": 0.6109,
+          "MH": 0.8756,
+          "DN": 0.3928,
+          "MYA": 0.8755,
+          "ODC": 0.6867
+        },
+        "f1_per_class": {
+          "DR": 0.839,
+          "ARMD": 0.5763,
+          "MH": 0.8037,
+          "DN": 0.3571,
+          "MYA": 0.7797,
+          "ODC": 0.5935
+        },
+        "precision_per_class": {
+          "DR": 0.8839,
+          "ARMD": 0.6071,
+          "MH": 0.7652,
+          "DN": 0.3947,
+          "MYA": 0.8519,
+          "ODC": 0.7188
+        },
+        "recall_per_class": {
+          "DR": 0.7984,
+          "ARMD": 0.5484,
+          "MH": 0.8462,
+          "DN": 0.3261,
+          "MYA": 0.7188,
+          "ODC": 0.5055
+        },
+        "threshold": 0.8
+      },
+      "odir_external_cols": [
+        "DR",
+        "ARMD",
+        "MYA",
+        "ODC"
+      ],
+      "odir_external_at_05": {
+        "mean_auc": 0.7743,
+        "mean_ap": 0.4153,
+        "macro_f1": 0.3422,
+        "micro_f1": 0.309,
+        "macro_precision": 0.4332,
+        "macro_recall": 0.4651,
+        "mean_label_accuracy": 0.8375,
+        "exact_match_accuracy": 0.4687,
+        "auc_per_class": {
+          "DR": 0.6147,
+          "ARMD": 0.7694,
+          "MYA": 0.9501,
+          "ODC": 0.7629
+        },
+        "ap_per_class": {
+          "DR": 0.5333,
+          "ARMD": 0.2767,
+          "MYA": 0.6313,
+          "ODC": 0.22
+        },
+        "f1_per_class": {
+          "DR": 0.2777,
+          "ARMD": 0.2949,
+          "MYA": 0.5567,
+          "ODC": 0.2394
+        },
+        "precision_per_class": {
+          "DR": 0.8425,
+          "ARMD": 0.321,
+          "MYA": 0.4196,
+          "ODC": 0.1498
+        },
+        "recall_per_class": {
+          "DR": 0.1663,
+          "ARMD": 0.2727,
+          "MYA": 0.8268,
+          "ODC": 0.5945
+        },
+        "threshold": 0.5
+      },
+      "odir_external_at_opt": {
+        "mean_auc": 0.7743,
+        "mean_ap": 0.4153,
+        "macro_f1": 0.3391,
+        "micro_f1": 0.2965,
+        "macro_precision": 0.4924,
+        "macro_recall": 0.3976,
+        "mean_label_accuracy": 0.8582,
+        "exact_match_accuracy": 0.5119,
+        "auc_per_class": {
+          "DR": 0.6147,
+          "ARMD": 0.7694,
+          "MYA": 0.9501,
+          "ODC": 0.7629
+        },
+        "ap_per_class": {
+          "DR": 0.5333,
+          "ARMD": 0.2767,
+          "MYA": 0.6313,
+          "ODC": 0.22
+        },
+        "f1_per_class": {
+          "DR": 0.223,
+          "ARMD": 0.2752,
+          "MYA": 0.5962,
+          "ODC": 0.2619
+        },
+        "precision_per_class": {
+          "DR": 0.906,
+          "ARMD": 0.3988,
+          "MYA": 0.4847,
+          "ODC": 0.1803
+        },
+        "recall_per_class": {
+          "DR": 0.1272,
+          "ARMD": 0.21,
+          "MYA": 0.7745,
+          "ODC": 0.4786
+        },
+        "threshold": 0.8
+      }
+    },
+    "EfficientNet-B4+CBAM": {
+      "model_name": "EfficientNet-B4+CBAM",
+      "slug": "efficientnet_b4_cbam",
+      "params_millions": 18.41,
+      "best_epoch": 10,
+      "best_val_auc": 0.8923,
+      "best_threshold": 0.55,
+      "mc_dropout_passes": 20,
+      "rfmid_test_mc_mean_std": 0.0455,
+      "history": {
+        "train_loss": [
+          0.9821,
+          0.8087,
+          0.7176,
+          0.6422,
+          0.5857,
+          0.5546,
+          0.5348,
+          0.4906,
+          0.4814,
+          0.4737,
+          0.4573,
+          0.4597
+        ],
+        "val_loss": [
+          0.8339,
+          0.7279,
+          0.6716,
+          0.6522,
+          0.6466,
+          0.6129,
+          0.613,
+          0.61,
+          0.6155,
+          0.6035,
+          0.6079,
+          0.6143
+        ],
+        "val_auc": [
+          0.7923,
+          0.8312,
+          0.8597,
+          0.8671,
+          0.8775,
+          0.8856,
+          0.8865,
+          0.8896,
+          0.8902,
+          0.8923,
+          0.891,
+          0.8907
+        ],
+        "val_f1": [
+          0.4197,
+          0.481,
+          0.5097,
+          0.5148,
+          0.5309,
+          0.531,
+          0.5399,
+          0.5544,
+          0.5696,
+          0.5623,
+          0.5625,
+          0.5575
+        ]
+      },
+      "rfmid_test_at_05": {
+        "mean_auc": 0.9066,
+        "mean_ap": 0.6533,
+        "macro_f1": 0.5826,
+        "micro_f1": 0.6163,
+        "macro_precision": 0.4905,
+        "macro_recall": 0.7291,
+        "mean_label_accuracy": 0.8956,
+        "exact_match_accuracy": 0.5406,
+        "auc_per_class": {
+          "DR": 0.9404,
+          "ARMD": 0.9354,
+          "MH": 0.9687,
+          "DN": 0.769,
+          "MYA": 0.9933,
+          "ODC": 0.833
+        },
+        "ap_per_class": {
+          "DR": 0.8364,
+          "ARMD": 0.5337,
+          "MH": 0.8929,
+          "DN": 0.2066,
+          "MYA": 0.9141,
+          "ODC": 0.5362
+        },
+        "f1_per_class": {
+          "DR": 0.7509,
+          "ARMD": 0.4516,
+          "MH": 0.7673,
+          "DN": 0.2985,
+          "MYA": 0.7317,
+          "ODC": 0.4953
+        },
+        "precision_per_class": {
+          "DR": 0.6797,
+          "ARMD": 0.3387,
+          "MH": 0.6667,
+          "DN": 0.2273,
+          "MYA": 0.6,
+          "ODC": 0.4309
+        },
+        "recall_per_class": {
+          "DR": 0.8387,
+          "ARMD": 0.6774,
+          "MH": 0.9038,
+          "DN": 0.4348,
+          "MYA": 0.9375,
+          "ODC": 0.5824
+        },
+        "threshold": 0.5
+      },
+      "rfmid_test_at_opt": {
+        "mean_auc": 0.9066,
+        "mean_ap": 0.6533,
+        "macro_f1": 0.5945,
+        "micro_f1": 0.628,
+        "macro_precision": 0.5215,
+        "macro_recall": 0.699,
+        "mean_label_accuracy": 0.9047,
+        "exact_match_accuracy": 0.5703,
+        "auc_per_class": {
+          "DR": 0.9404,
+          "ARMD": 0.9354,
+          "MH": 0.9687,
+          "DN": 0.769,
+          "MYA": 0.9933,
+          "ODC": 0.833
+        },
+        "ap_per_class": {
+          "DR": 0.8364,
+          "ARMD": 0.5337,
+          "MH": 0.8929,
+          "DN": 0.2066,
+          "MYA": 0.9141,
+          "ODC": 0.5362
+        },
+        "f1_per_class": {
+          "DR": 0.7388,
+          "ARMD": 0.4598,
+          "MH": 0.7881,
+          "DN": 0.2906,
+          "MYA": 0.7895,
+          "ODC": 0.5
+        },
+        "precision_per_class": {
+          "DR": 0.6875,
+          "ARMD": 0.3571,
+          "MH": 0.7045,
+          "DN": 0.2394,
+          "MYA": 0.6818,
+          "ODC": 0.4587
+        },
+        "recall_per_class": {
+          "DR": 0.7984,
+          "ARMD": 0.6452,
+          "MH": 0.8942,
+          "DN": 0.3696,
+          "MYA": 0.9375,
+          "ODC": 0.5495
+        },
+        "threshold": 0.55
+      },
+      "odir_external_cols": [
+        "DR",
+        "ARMD",
+        "MYA",
+        "ODC"
+      ],
+      "odir_external_at_05": {
+        "mean_auc": 0.7029,
+        "mean_ap": 0.2791,
+        "macro_f1": 0.2268,
+        "micro_f1": 0.1995,
+        "macro_precision": 0.2799,
+        "macro_recall": 0.4217,
+        "mean_label_accuracy": 0.7818,
+        "exact_match_accuracy": 0.3512,
+        "auc_per_class": {
+          "DR": 0.5651,
+          "ARMD": 0.6624,
+          "MYA": 0.9155,
+          "ODC": 0.6687
+        },
+        "ap_per_class": {
+          "DR": 0.4247,
+          "ARMD": 0.1326,
+          "MYA": 0.4438,
+          "ODC": 0.1154
+        },
+        "f1_per_class": {
+          "DR": 0.1272,
+          "ARMD": 0.1773,
+          "MYA": 0.4251,
+          "ODC": 0.1777
+        },
+        "precision_per_class": {
+          "DR": 0.5992,
+          "ARMD": 0.1179,
+          "MYA": 0.2943,
+          "ODC": 0.1083
+        },
+        "recall_per_class": {
+          "DR": 0.0711,
+          "ARMD": 0.3574,
+          "MYA": 0.7647,
+          "ODC": 0.4937
+        },
+        "threshold": 0.5
+      },
+      "odir_external_at_opt": {
+        "mean_auc": 0.7029,
+        "mean_ap": 0.2791,
+        "macro_f1": 0.2302,
+        "micro_f1": 0.1999,
+        "macro_precision": 0.294,
+        "macro_recall": 0.4001,
+        "mean_label_accuracy": 0.7949,
+        "exact_match_accuracy": 0.372,
+        "auc_per_class": {
+          "DR": 0.5651,
+          "ARMD": 0.6624,
+          "MYA": 0.9155,
+          "ODC": 0.6687
+        },
+        "ap_per_class": {
+          "DR": 0.4247,
+          "ARMD": 0.1326,
+          "MYA": 0.4438,
+          "ODC": 0.1154
+        },
+        "f1_per_class": {
+          "DR": 0.1186,
+          "ARMD": 0.1753,
+          "MYA": 0.444,
+          "ODC": 0.1832
+        },
+        "precision_per_class": {
+          "DR": 0.6261,
+          "ARMD": 0.1207,
+          "MYA": 0.3151,
+          "ODC": 0.1141
+        },
+        "recall_per_class": {
+          "DR": 0.0655,
+          "ARMD": 0.3197,
+          "MYA": 0.7516,
+          "ODC": 0.4635
+        },
+        "threshold": 0.55
+      }
+    }
+  }
+}
