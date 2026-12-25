@@ -1,0 +1,26 @@
+# Datasets & cached images (excluded due to size & third-party licensing)
+datasets/
+
+# Model checkpoints
+models/
+*.pt
+*.pth
+
+# Credentials & secrets
+kaggle.json
+.env
+
+# Local drafts / documents
+*.docx
+*.doc
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db

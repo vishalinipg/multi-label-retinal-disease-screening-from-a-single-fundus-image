@@ -1,0 +1,18 @@
+# Exported from the active Python 3.11.0 environment used to run notebook.ipynb
+# Install PyTorch CUDA 12.4 wheels first (requires a compatible NVIDIA driver):
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+timm==1.0.32
+albumentations==2.0.8
+opencv-python-headless==5.1.0.95
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.4.2
+torchmetrics==1.9.0
+matplotlib==3.10.9
+seaborn==0.13.2
+pillow==12.2.0
+tqdm==4.67.3
+ipykernel==7.2.0
