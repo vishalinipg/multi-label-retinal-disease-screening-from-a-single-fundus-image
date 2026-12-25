@@ -47,7 +47,7 @@
 
 Most automated retinal screening projects classify a single disease and evaluate only on internal splits of one archive. In clinical settings, however, patients often present with multiple co-existing retinal findings, and models encounter different cameras, lighting conditions, and grading protocols than those seen during training.
 
-In this project, we implement and evaluate a multi-label deep learning pipeline in a single standalone notebook ([`notebook.ipynb`](notebook.ipynb)). Four architectures—`ResNet-50`, `DenseNet-121`, `Swin Transformer`, and `EfficientNet-B4 + CBAM + LabelCorrelationHead`—are trained under a **fixed-budget comparison** (`12` epochs, `224 × 224`) using class-balanced binary cross-entropy loss, with Grad-CAM heatmaps for visual inspection and Monte Carlo dropout (`T = 20`) to estimate prediction variability.
+In this project, we implement and evaluate a multi-label deep learning pipeline in a single standalone notebook ([`notebook.ipynb`](notebook.ipynb)). Four architectures—`ResNet-50`, `DenseNet-121`, `Swin Transformer`, and `EfficientNet-B4 + CBAM + LabelCorrelationHead`—are trained under a **fixed-budget comparison** (`12` epochs, `224 × 224`) using class-balanced binary cross-entropy loss. Grad-CAM visualizations are generated for the `EfficientNet-B4 + CBAM + LabelCorrelationHead` model for qualitative inspection, while Monte Carlo dropout (`T = 20`) is used to estimate prediction variability across all four models.
 
 To measure generalization beyond the training distribution, every trained checkpoint is evaluated **zero-shot** on the multi-center **ODIR-5K** dataset with no fine-tuning and no target-dataset threshold tuning.
 
@@ -64,9 +64,9 @@ The diagram below illustrates the `EfficientNet-B4 + CBAM + LabelCorrelationHead
 - **Backbone (`EfficientNet-B4`):** Feature-extraction mode (`global_pool=""`), outputting a `1,792`-channel spatial feature map.
 - **Attention (`CBAM`):** Sequential channel attention and `7 × 7` spatial attention applied directly to the backbone feature map.
 - **Projection:** `GlobalAvgPool → Dropout(0.3) → Linear(1792, 256) → LayerNorm(256) → GELU → Dropout(0.3)`.
-- **Label Correlation Head (`LCH`):** Custom multi-label head with a fixed architectural design and **learnable inter-label correlation parameters**. Below, tables abbreviate `EfficientNet-B4 + CBAM + LabelCorrelationHead` as **`EfficientNet-B4 + CBAM + LCH`**. Given projection embedding $e \in \mathbb{R}^{256}$ and $C = 6$ modeled classes:
+- **Label Correlation Head (`LCH`):** Custom multi-label head with a fixed architectural design and **learnable label-context mixing parameters**. Below, tables abbreviate `EfficientNet-B4 + CBAM + LabelCorrelationHead` as **`EfficientNet-B4 + CBAM + LCH`**. Given projection embedding $e \in \mathbb{R}^{256}$ and $C = 6$ modeled classes:
   $$z_0 = W_c e + b_c \in \mathbb{R}^{C}, \qquad c = \sigma(z_0)\,\sigma(M) \in \mathbb{R}^{C}, \qquad z = z_0 + \alpha \cdot g(c)$$
-  - **Matrix multiplication:** $\sigma(z_0)\,\sigma(M)$ multiplies the probability vector $\sigma(z_0) \in \mathbb{R}^{1 \times C}$ by the unconstrained learnable matrix $A = \sigma(M) \in \mathbb{R}^{C \times C}$.
+  - **Matrix multiplication:** $\sigma(z_0)\,\sigma(M)$ multiplies the probability vector $\sigma(z_0) \in \mathbb{R}^{1 \times C}$ by the sigmoid-transformed learnable matrix $A = \sigma(M) \in (0, 1)^{C \times C}$. *(Note: this acts as a learnable label-context mixing layer; without matrix analysis or post-hoc clinical validation, its entries should not be interpreted as validated clinical disease correlations.)*
   - **Initialization:** $M$ is initialized to $0.5\,I$, so $A = \sigma(M)$ starts with diagonal entries $\sigma(0.5) \approx 0.6225$ and off-diagonal entries $\sigma(0) = 0.5000$ (a dense initial mixing matrix with a small diagonal preference; it is not identity-initialized or row-normalized). The entries of $M$ are unconstrained trainable parameters, while $A = \sigma(M)$ remains bounded in $(0, 1)$.
   - **Gate network $g(\cdot)$:** Two-layer MLP `Linear(C, C) → GELU → Dropout(0.3) → Linear(C, C)` that transforms the propagated label context $c$ into a residual logit adjustment.
   - **Residual scale $\alpha$:** Learnable scalar parameter initialized to `0.2` for stable optimization.
@@ -119,7 +119,7 @@ The diagram below illustrates the `EfficientNet-B4 + CBAM + LabelCorrelationHead
 - **6 modeled** (`DR`, `ARMD`, `MH`, `DN`, `MYA`, `ODC`): each has `>= 100` training, `>= 34` validation, and `>= 31` test positives.
 - **9 excluded** for having zero test positives (`ODPM, MNF, CRAO, PTCR, MCA, VS, BRAO, PLQ, HPED`).
 - **29 excluded** among the remaining labels for having `< 100` training positives (including `CWS` with `3` train positives and `HR` with `0` train / `0` val positives).
-- **1 excluded** (`TSLN`, `186 / 65 / 53`): excluded based on the predefined study scope and lack of an ODIR-5K counterpart.
+- **1 excluded** (`TSLN`, Tessellation, `186 / 65 / 53`): omitted as a predefined target-set design choice rather than a universally consistent clinical taxonomy.
 
 **ODIR-5K image-level label protocol:** This benchmark evaluates `full_df.csv`, where each row corresponds to a single preprocessed eye image (`filename`, e.g., `0_left.jpg`, `0_right.jpg`) and carries the dataset-supplied multi-label columns (`N, D, G, C, A, H, M, O`). All `6,392` files are checked for existence before evaluation (zero missing images). Note that in the original ODIR-2019 release, diagnostic labels were annotated at the patient level; propagating them to individual eye rows introduces label noise whenever only one eye exhibits the condition. **The external evaluation is image-level, not patient-level:** multiple eye images may belong to the same patient (`6,392` images across `3,358` unique patient IDs), so the reported image count does not represent an equivalent number of independent patient observations.
 
@@ -143,7 +143,7 @@ All training and evaluation settings are defined directly inside [`notebook.ipyn
 | **Pretrained Weights** | `TorchVision` `DEFAULT` (`ResNet-50`, `DenseNet-121`) · `timm` (`swin_tiny_patch4_window7_224`, `efficientnet_b4`) |
 | **Checkpoint Selection** | Best epoch selected strictly by **RFMiD validation Mean ROC-AUC** (`fp32`) |
 | **Threshold Protocol** | Single global threshold $t^* \in [0.20, 0.80]$ (step `0.025`) maximizing Macro-F1 on **RFMiD validation only**, then applied **untouched** to RFMiD test and External Zero-Shot Evaluation (ODIR-5K) |
-| **Metric Definitions** | **AUC & mAP:** computed independently per class and macro-averaged across evaluated classes (`6` on RFMiD; `4` on ODIR-5K). **Macro-F1:** computed per class at the model's global threshold $t^*$ and averaged equally across evaluated classes. **Label Acc:** element-wise binary accuracy `(preds == labels).mean()` across all `(image, class)` pairs (not strict exact-match subset accuracy). |
+| **Metric Definitions** | **AUC & mAP:** computed independently per class and macro-averaged across evaluated classes (`6` on RFMiD; `4` on ODIR-5K). **Macro-F1:** computed per class at the model's global threshold $t^*$ and averaged equally across evaluated classes. **Label Acc:** element-wise binary accuracy `(preds == labels).mean()` across all `(image, class)` pairs (not strict exact-match subset accuracy); *reported as a supplementary metric only and should be interpreted alongside Macro-F1, mAP, and per-class AUC because negative labels dominate.* |
 | **MC Dropout (`T = 20`)** | Keeps `nn.Dropout*` layers active while keeping `BatchNorm`/`LayerNorm` in eval mode. **MC Std** is the mean predictive standard deviation across all evaluated `(image, class)` predictions (`640 × 6 = 3,840` on RFMiD test). Binary entropy is computed from the mean probability across `T` passes. |
 | **Hardware** | NVIDIA GeForce RTX 3050 Laptop GPU (`6 GB` VRAM), Windows 11, Python `3.11` |
 
@@ -165,7 +165,7 @@ Metrics below are recorded from the executed [`notebook.ipynb`](notebook.ipynb) 
 ### Summary of Findings
 
 - **Best In-Domain Performance:** **`DenseNet-121`** (`0.9476` RFMiD AUC, `0.7701` mAP, `0.6976` Macro-F1) with the smallest parameter count (`7.22M`).
-- **Best Cross-Dataset Performance & Calibration:** **`Swin Transformer`** achieved the highest ODIR-5K AUC (`0.7743`), mAP (`0.4153`), and Macro-F1 (`0.3391`), as well as the lowest RFMiD pooled ECE (`0.0433`), RFMiD Brier (`0.0558`), ODIR macro ECE (`0.1438`), and ODIR Brier (`0.1401`) among the four `224 × 224` models (see [Calibration & Ablation Study](#calibration--ablation-study)). It also recorded the lowest mean MC Dropout standard deviation (`0.0211`) and higher mean variability on incorrect than correct RFMiD test predictions (`0.0744` vs. `0.0176`).
+- **Best Cross-Dataset Predictive Performance and Selected Calibration Metrics:** **`Swin Transformer`** achieved the highest ODIR-5K AUC (`0.7743`), mAP (`0.4153`), and Macro-F1 (`0.3391`), as well as the lowest RFMiD pooled ECE (`0.0433`), RFMiD Brier (`0.0558`), ODIR macro ECE (`0.1438`), and ODIR Brier (`0.1401`) among the four `224 × 224` models (see [Calibration & Ablation Study](#calibration--ablation-study)). It also recorded the lowest mean MC Dropout standard deviation (`0.0211`) and higher mean variability on incorrect than correct RFMiD test predictions (`0.0744` vs. `0.0176`).
 - **Residual Baseline:** **`ResNet-50`** reached `0.9348` RFMiD AUC and `0.7556` ODIR-5K AUC.
 - **Attention + Correlation Head:** **`EfficientNet-B4 + CBAM + LabelCorrelationHead`** achieved `0.9066` RFMiD AUC and `0.9933` AUC on Myopia (`MYA`), though trailing `DenseNet-121` and `Swin Transformer` under the identical 12-epoch `224 × 224` schedule.
 
@@ -208,7 +208,7 @@ Follow-up experiments are stored in [`results/ablation_and_calibration.json`](re
 | **Swin Transformer** | **`0.0433`** | `0.0513` | **`0.0558`** | `0.1357` | **`0.1438`** | **`0.1401`** |
 | **EfficientNet-B4 + CBAM + LCH** | `0.1221` | `0.1229` | `0.0799` | `0.1607` | `0.2071` | `0.1669` |
 
-*Key finding:* `Swin Transformer` achieves the lowest RFMiD pooled ECE (`0.0433`), RFMiD Brier (`0.0558`), ODIR macro ECE (`0.1438`), and ODIR Brier (`0.1401`). All models degrade substantially in calibration under zero-shot shift to ODIR-5K.
+*Key finding:* `Swin Transformer` achieved the lowest RFMiD pooled ECE (`0.0433`), RFMiD Brier (`0.0558`), ODIR macro ECE (`0.1438`), and ODIR Brier (`0.1401`). `ResNet-50` achieved the lowest RFMiD macro ECE (`0.0505`) and ODIR pooled ECE (`0.1327`). No single model performed best across every calibration metric, and all models showed higher pooled ECE under zero-shot shift to ODIR-5K.
 
 ![Reliability Diagrams RFMiD Test](results/figures/calibration/reliability_rfmid_test.png)
 ![Reliability Diagrams ODIR-5K External](results/figures/calibration/reliability_odir_external.png)
@@ -217,7 +217,7 @@ Follow-up experiments are stored in [`results/ablation_and_calibration.json`](re
 
 *Note:* `Best Ep` is the checkpoint selected by RFMiD validation Mean ROC-AUC. Ablation results represent **single runs with a fixed random seed (`42`)**; multiple-seed experiments and confidence intervals were not computed, so small metric differences should be interpreted as observed results rather than statistically established improvements.
 
-| Variant | Res | Best Ep | `t*` | RFMiD AUC | RFMiD mAP | RFMiD F1 | RFMiD ECE | ODIR AUC | ODIR mAP | ODIR F1 | ODIR ECE |
+| Variant | Res | Best Ep | `t*` | RFMiD AUC | RFMiD mAP | RFMiD F1 | RFMiD Pooled ECE | ODIR AUC | ODIR mAP | ODIR F1 | ODIR Pooled ECE |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`EffNet-B4 (Plain)`** | `224` | 12 | `0.600` | `0.9078` | `0.6487` | `0.5768` | `0.1218` | `0.7094` | `0.2672` | `0.2434` | `0.1597` |
 | **`EffNet-B4 + CBAM`** | `224` | 12 | `0.775` | `0.9111` | `0.6588` | `0.5515` | `0.1134` | `0.7223` | `0.2831` | `0.2375` | `0.1592` |
